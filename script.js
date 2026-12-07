@@ -61,3 +61,73 @@ document.querySelectorAll('.mag').forEach(function(m){
   m.addEventListener('mouseleave',function(){m.style.transform=''});
 });
 })();
+
+/* AYARLAR, MENÜ, FORM */
+(function(){
+var root=document.documentElement,$=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
+var KEY='bdc-set',def={accent:'',fs:'1',calm:false,noglow:false},S=Object.assign({},def),saved=false;
+try{var raw=localStorage.getItem(KEY);if(raw){S=Object.assign({},def,JSON.parse(raw));saved=true}}catch(e){}
+if(!saved&&matchMedia('(prefers-reduced-motion: reduce)').matches)S.calm=true;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function mode(){try{return localStorage.getItem('bdc-theme')||'auto'}catch(e){return 'auto'}}
+function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function setMode(m){
+  if(m==='auto'){root.removeAttribute('data-theme');try{localStorage.removeItem('bdc-theme')}catch(e){}}
+  else{root.setAttribute('data-theme',m);try{localStorage.setItem('bdc-theme',m)}catch(e){}}
+  sync();
+}
+function mark(k,v){$$('.seg[data-k="'+k+'"] button').forEach(function(b){b.classList.toggle('on',b.dataset.v===String(v))})}
+function apply(){
+  root.classList.toggle('calm',S.calm);root.classList.toggle('noglow',S.noglow);
+  root.style.setProperty('--fs',S.fs);
+  if(S.accent)root.style.setProperty('--accent',S.accent);else root.style.removeProperty('--accent');
+}
+function sync(){
+  $('#theme').textContent=isDark()?'Açık tema':'Koyu tema';
+  mark('theme',mode());mark('fs',S.fs);
+  $$('#sw button').forEach(function(b){b.classList.toggle('on',b.dataset.c===S.accent)});
+  $('#anim').checked=!S.calm;$('#glowc').checked=!S.noglow;
+}
+apply();sync();
+$('#theme').addEventListener('click',function(){setTimeout(sync,0)});
+
+var panel=$('#panel'),gear=$('#gear');
+function toggle(open){panel.classList.toggle('show',open);gear.setAttribute('aria-expanded',open)}
+gear.addEventListener('click',function(e){e.stopPropagation();toggle(!panel.classList.contains('show'))});
+$('#pclose').addEventListener('click',function(){toggle(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){toggle(false);$('nav').classList.remove('open')}});
+document.addEventListener('click',function(e){if(!panel.contains(e.target))toggle(false)});
+
+$$('.seg button').forEach(function(b){b.addEventListener('click',function(){
+  var k=b.parentNode.dataset.k;
+  if(k==='theme'){setMode(b.dataset.v);return}
+  S.fs=b.dataset.v;save();apply();sync();
+})});
+$$('#sw button').forEach(function(b){b.addEventListener('click',function(){S.accent=b.dataset.c;save();apply();sync()})});
+$('#anim').addEventListener('change',function(e){S.calm=!e.target.checked;save();apply()});
+$('#glowc').addEventListener('change',function(e){S.noglow=!e.target.checked;save();apply()});
+$('#reset').addEventListener('click',function(){S=Object.assign({},def);save();apply();setMode('auto')});
+
+/* MOBİL MENÜ */
+var nav=$('nav');
+$('#burger').addEventListener('click',function(){nav.classList.toggle('open')});
+$$('nav a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open')})});
+
+/* YUKARI ÇIK */
+var up=$('#top');
+addEventListener('scroll',function(){up.classList.toggle('vis',scrollY>600)},{passive:true});
+up.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
+
+/* AKTİF MENÜ */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting)$$('nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})
+})},{rootMargin:'-40% 0px -55% 0px'});
+$$('main section[id]').forEach(function(s){io.observe(s)});
+
+/* FORM -> WHATSAPP */
+$('#wa-form').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target;
+  var t='Merhaba, ben '+f.ad.value.trim()+'.'+(f.tel.value?' Telefonum: '+f.tel.value.trim()+'.':'')+'\n'+f.msg.value.trim();
+  window.open('https://wa.me/905302646585?text='+encodeURIComponent(t),'_blank','noopener');
+});
+})();
