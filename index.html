@@ -3,50 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BDC İnşaat | Sağlam Temel, Güvenilir Yapı</title>
+<title>BDC İnşaat | Sağlam Temel, Kalıcı Yapı</title>
+<meta name="description" content="BDC İnşaat – kaliteli malzeme, titiz işçilik, zamanında teslim. İşletme sahibi Bülent Çaylak. Tel: 0530 264 65 85">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap nav">
-<a class="logo" href="#top"><i>BDC</i> İnşaat</a>
-<nav><a href="#hizmetler">Hizmetler</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a></nav>
-<div class="tools"><button id="theme" type="button" aria-label="Tema değiştir">Koyu tema</button></div>
-</div></header>
+<div class="loader"><span>BDC</span></div>
+<div class="progress"></div>
+<div class="glow"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><i>BDC</i> İnşaat</a>
+    <nav><a href="#hakkimizda">Hakkımızda</a><a href="#konut">Konut</a><a href="#surec">Süreç</a><a href="#iletisim">İletişim</a></nav>
+    <button id="theme" type="button" aria-label="Tema değiştir">Açık tema</button>
+  </div>
+</header>
 
 <main id="top">
-<div class="hero"><div class="wrap">
-<h1>Sağlam temel, kalıcı yapı.</h1>
-<p>BDC İnşaat, konuttan ticari binaya her projede kaliteli malzeme, titiz işçilik ve söz verilen tarihte teslim anlayışıyla çalışır.</p>
-<div class="cta"><a class="btn" target="_top" href="tel:05302646585">Hemen ara: 0530 264 65 85</a><a class="btn ghost" href="#hizmetler">Hizmetlerimiz</a></div>
-</div></div>
+  <section class="hero">
+    <div class="wrap">
+      <p class="tag"><span></span> İşletme sahibi: Bülent Çaylak</p>
+      <h1>
+        <span class="line"><span>Sağlam temel,</span></span>
+        <span class="line"><span class="acc">kalıcı yapı.</span></span>
+      </h1>
+      <p class="sub">BDC İnşaat, her projede kaliteli malzeme, titiz işçilik ve söz verilen tarihte teslim anlayışıyla çalışır.</p>
+      <div class="cta">
+        <a class="btn mag" href="tel:05302646585">Hemen ara: 0530 264 65 85</a>
+        <a class="btn ghost mag" href="#konut">Konut inşaatı</a>
+      </div>
+    </div>
+    <svg class="sky" id="sky" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  </section>
 
-<section id="hizmetler"><div class="wrap">
-<h2>Hizmetlerimiz</h2>
-<p class="lead">Projenin ilk adımından anahtar teslimine kadar her aşamayı tek elden yönetiyoruz.</p>
-<div class="grid">
-<div class="card"><h3>Konut inşaatı</h3><p>Villa, apartman ve site projeleri; deprem yönetmeliğine uygun, uzun ömürlü yapılar.</p></div>
-</div></div></section>
+  <div class="marquee" aria-hidden="true"><div class="track">
+    <span>KALİTE</span><span>★</span><span>GÜVEN</span><span>★</span><span>ZAMANINDA TESLİM</span><span>★</span><span>DÜRÜST İLETİŞİM</span><span>★</span>
+    <span>KALİTE</span><span>★</span><span>GÜVEN</span><span>★</span><span>ZAMANINDA TESLİM</span><span>★</span><span>DÜRÜST İLETİŞİM</span><span>★</span>
+  </div></div>
 
-<section id="hakkimizda" class="about"><div class="wrap">
-<h2>Neden BDC İnşaat?</h2>
-<p class="lead">Bir yapı yalnızca duvar değildir; bir ailenin geleceği ve bir işletmenin temelidir. BDC İnşaat bu sorumluluğu ciddiye alır: her detayı ölçer, her aşamayı denetler ve müşterisine açık konuşur.</p>
-<div class="stats">
-<div class="stat"><b data-n="100">0</b><span>% kaliteli hizmet</span></div>
-<div class="stat"><b data-n="1">0</b><span>muhatap, baştan sona</span></div>
-</div>
-<blockquote class="quote">Kaliteli malzeme, deneyimli ekip ve dürüst iletişim: BDC İnşaat'ın işini bu üçü taşır.<br><strong>Bülent Çaylak</strong> <span style="color:var(--muted)">· İşletme sahibi</span></blockquote>
-</div></section>
+  <section id="hakkimizda">
+    <div class="wrap">
+      <h2 class="rv">Neden <em>BDC İnşaat?</em></h2>
+      <p class="lead rv">Bir yapı yalnızca duvar değildir; bir ailenin geleceğidir. BDC İnşaat bu sorumluluğu ciddiye alır: her detayı ölçer, her aşamayı denetler ve müşterisine açık konuşur.</p>
+      <div class="stats">
+        <div class="stat rv"><b><span data-n="100">0</span>%</b><span>kaliteli hizmet</span></div>
+        <div class="stat rv"><b><span data-n="1">0</span></b><span>muhatap, baştan sona</span></div>
+        <div class="stat rv"><b><span data-n="3">0</span></b><span>söz: kalite, güven, zamanında teslim</span></div>
+      </div>
+    </div>
+  </section>
 
-<section id="iletisim" class="contact"><div class="wrap">
-<h2>Projenizi konuşalım</h2>
-<p class="lead" style="margin:0 auto">Ücretsiz keşif ve fiyat bilgisi için işletme sahibi Bülent Çaylak'ı arayın.</p>
-<a class="phone" target="_top" href="tel:05302646585">0530 264 65 85</a><br>
-<a class="btn" target="_top" href="tel:05302646585">Şimdi ara</a>
-</div></section>
+  <section id="konut" class="alt">
+    <div class="wrap two">
+      <div>
+        <h2 class="rv">Konut <em>inşaatı</em></h2>
+        <p class="lead rv">Villa, apartman ve site projeleri; deprem yönetmeliğine uygun, uzun ömürlü ve yaşamaya değer yapılar.</p>
+      </div>
+      <div class="card tilt rv">
+        <h3>Eviniz, bizim işimiz</h3>
+        <ul>
+          <li>Kaliteli ve kontrollü malzeme</li>
+          <li>Deneyimli ve titiz ekip</li>
+          <li>Söz verilen tarihte teslim</li>
+          <li>Baştan sona tek muhatap</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="surec">
+    <div class="wrap">
+      <h2 class="rv">Nasıl <em>çalışıyoruz?</em></h2>
+      <div class="steps">
+        <div class="step rv"><b>01</b><h3>Görüşme</h3><p>İhtiyacınızı dinler, net bilgi veririz.</p></div>
+        <div class="step rv"><b>02</b><h3>Planlama</h3><p>Süreci ve takvimi birlikte belirleriz.</p></div>
+        <div class="step rv"><b>03</b><h3>Yapım</h3><p>Kaliteli malzeme ve titiz işçilikle inşa ederiz.</p></div>
+        <div class="step rv"><b>04</b><h3>Teslim</h3><p>Söz verdiğimiz tarihte anahtarı teslim ederiz.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim" class="contact">
+    <div class="wrap">
+      <h2 class="rv">Projenizi <em>konuşalım</em></h2>
+      <p class="lead rv">Ücretsiz keşif ve fiyat bilgisi için işletme sahibi Bülent Çaylak'ı arayın.</p>
+      <a class="phone rv mag" href="tel:05302646585">0530 264 65 85</a>
+    </div>
+  </section>
 </main>
 
 <footer><div class="wrap">© <span id="yil"></span> BDC İnşaat · Bülent Çaylak. Tüm hakları saklıdır.</div></footer>
-
 <script src="script.js"></script>
 </body>
 </html>
