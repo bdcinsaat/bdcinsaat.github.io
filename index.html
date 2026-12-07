@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BDC İnşaat | Sağlam Temel, Güvenilir Yapı</title>
+<style>
+:root{--bg:#f6f4ef;--surface:#ffffff;--ink:#1d1f23;--muted:#5d626b;--line:#dcd8cd;--accent:#e8892b;--accent-ink:#1d1f23;--steel:#2f4858;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171b;--surface:#1e2227;--ink:#f1efe9;--muted:#a3a8b0;--line:#323840;--accent:#f0a04b;--accent-ink:#14171b;--steel:#8fb0c4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171b;--surface:#1e2227;--ink:#f1efe9;--muted:#a3a8b0;--line:#323840;--accent:#f0a04b;--accent-ink:#14171b;--steel:#8fb0c4;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow","Segoe UI",system-ui,sans-serif;line-height:1.6;transition:background .3s,color .3s}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;line-height:1.05;margin:0;font-weight:700;letter-spacing:.01em}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:26px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{background:var(--accent);color:var(--accent-ink);padding:0 8px;font-style:normal;border-radius:3px}
+nav{display:flex;gap:20px;font-size:15px}
+nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
+.tools{display:flex;gap:8px;align-items:center}
+button,.btn{font:inherit;cursor:pointer}
+#theme{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:20px;padding:6px 14px;font-size:14px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;padding:13px 24px;border-radius:4px;text-decoration:none;border:0}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hero{padding:72px 0 56px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(135deg,transparent 0 22px,color-mix(in srgb,var(--line) 45%,transparent) 22px 23px)}
+.hero h1{font-size:clamp(46px,9vw,104px);max-width:11ch}
+.hero p{font-size:19px;color:var(--muted);max-width:52ch;margin:22px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:64px 0}
+h2{font-size:clamp(34px,5vw,52px);margin-bottom:14px}
+.lead{color:var(--muted);max-width:60ch;font-size:18px}
+.grid{display:grid;gap:18px;grid-template-columns:1fr;max-width:620px;margin-top:32px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);padding:24px;border-radius:4px}
+.card h3{font-size:28px;margin-bottom:8px}
+.card p{margin:0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;margin-top:30px}
+.stat b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:56px;color:var(--accent);line-height:1}
+.stat span{color:var(--muted)}
+.about{background:var(--surface);border-block:1px solid var(--line)}
+.quote{margin:30px 0 0;padding:20px 24px;border-left:5px solid var(--accent);font-size:20px;max-width:60ch}
+.contact{text-align:center}
+.phone{display:inline-block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:clamp(40px,8vw,76px);font-weight:800;text-decoration:none;color:var(--accent);margin:14px 0 22px}
+footer{padding:26px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
+@media(max-width:700px){nav{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#top"><i>BDC</i> İnşaat</a>
+<nav><a href="#hizmetler">Hizmetler</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a></nav>
+<div class="tools"><button id="theme" type="button" aria-label="Tema değiştir">Koyu tema</button></div>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<h1>Sağlam temel, kalıcı yapı.</h1>
+<p>BDC İnşaat, konuttan ticari binaya her projede kaliteli malzeme, titiz işçilik ve söz verilen tarihte teslim anlayışıyla çalışır.</p>
+<div class="cta"><a class="btn" target="_top" href="tel:05302646585">Hemen ara: 0530 264 65 85</a><a class="btn ghost" href="#hizmetler">Hizmetlerimiz</a></div>
+</div></div>
+
+<section id="hizmetler"><div class="wrap">
+<h2>Hizmetlerimiz</h2>
+<p class="lead">Projenin ilk adımından anahtar teslimine kadar her aşamayı tek elden yönetiyoruz.</p>
+<div class="grid">
+<div class="card"><h3>Konut inşaatı</h3><p>Villa, apartman ve site projeleri; deprem yönetmeliğine uygun, uzun ömürlü yapılar.</p></div>
+</div></div></section>
+
+<section id="hakkimizda" class="about"><div class="wrap">
+<h2>Neden BDC İnşaat?</h2>
+<p class="lead">Bir yapı yalnızca duvar değildir; bir ailenin geleceği ve bir işletmenin temelidir. BDC İnşaat bu sorumluluğu ciddiye alır: her detayı ölçer, her aşamayı denetler ve müşterisine açık konuşur.</p>
+<div class="stats">
+<div class="stat"><b data-n="100">0</b><span>% kaliteli hizmet</span></div>
+<div class="stat"><b data-n="1">0</b><span>muhatap, baştan sona</span></div>
+</div>
+<blockquote class="quote">Kaliteli malzeme, deneyimli ekip ve dürüst iletişim: BDC İnşaat'ın işini bu üçü taşır.<br><strong>Bülent Çaylak</strong> <span style="color:var(--muted)">· İşletme sahibi</span></blockquote>
+</div></section>
+
+<section id="iletisim" class="contact"><div class="wrap">
+<h2>Projenizi konuşalım</h2>
+<p class="lead" style="margin:0 auto">Ücretsiz keşif ve fiyat bilgisi için işletme sahibi Bülent Çaylak'ı arayın.</p>
+<a class="phone" target="_top" href="tel:05302646585">0530 264 65 85</a><br>
+<a class="btn" target="_top" href="tel:05302646585">Şimdi ara</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">© <span id="yil"></span> BDC İnşaat · Bülent Çaylak. Tüm hakları saklıdır.</div></footer>
+
+<script>
+(function(){
+var root=document.documentElement,btn=document.getElementById('theme');
+function dark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function label(){btn.textContent=dark()?'Açık tema':'Koyu tema'}
+try{var s=localStorage.getItem('bdc-theme');if(s)root.setAttribute('data-theme',s)}catch(e){}
+btn.addEventListener('click',function(){
+var n=dark()?'light':'dark';root.setAttribute('data-theme',n);
+try{localStorage.setItem('bdc-theme',n)}catch(e){}label()});
+label();
+document.getElementById('yil').textContent=new Date().getFullYear();
+document.querySelectorAll('[data-n]').forEach(function(el){
+var end=+el.dataset.n,i=0,step=Math.max(1,Math.ceil(end/40));
+var t=setInterval(function(){i=Math.min(end,i+step);el.textContent=i;if(i>=end)clearInterval(t)},30)});
+})();
+</script>
+</body>
+</html>
