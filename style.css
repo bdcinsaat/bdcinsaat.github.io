@@ -330,3 +330,7 @@ button.btn{font:inherit;font-weight:700;cursor:pointer}
 .hc .btn.ghost{border-width:3px}
 @media(max-width:760px){.tpanel{grid-template-columns:1fr;padding:22px;gap:22px}.wiz{padding:22px}.bubble{width:230px}}
 @media print{.bubble,.toast{display:none!important}}
+
+/* Açılış ekranı yedeği: JavaScript hiç çalışmasa bile 5 sn sonra kalkar */
+.loader{animation:bdcHide .9s cubic-bezier(.77,0,.18,1) 5s forwards}
+@keyframes bdcHide{to{transform:translateY(-100%)}}

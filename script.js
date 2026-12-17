@@ -1,7 +1,20 @@
+/* Güvence: JavaScript'te bir sorun olsa bile açılış ekranı 4,5 sn sonra kalkar */
+setTimeout(function(){if(document.body)document.body.classList.add('ready')},4500);
+/* Güvence: HTML'de bir öğe eksikse (ör. eski index.html) sayfa çökmesin */
+function bdcQ(s){
+  var e=document.querySelector(s);if(e)return e;
+  var n=function(){};
+  return{addEventListener:n,removeEventListener:n,setAttribute:n,removeAttribute:n,appendChild:n,focus:n,remove:n,
+    closest:function(){return null},querySelectorAll:function(){return[]},
+    getBoundingClientRect:function(){return{top:0,left:0,width:1,height:1}},
+    classList:{add:n,remove:n,toggle:n,contains:function(){return false}},
+    style:{setProperty:n,removeProperty:n},dataset:{},parentNode:{dataset:{}},
+    offsetWidth:0,textContent:'',innerHTML:'',value:'',checked:false,hidden:false};
+}
 (function(){
 'use strict';
 var root=document.documentElement,body=document.body;
-function $(s){return document.querySelector(s)}
+function $(s){return bdcQ(s)}
 function $$(s){return document.querySelectorAll(s)}
 
 /* ---------- AYARLAR ---------- */
@@ -157,7 +170,7 @@ $('#wa-form').addEventListener('submit',function(e){
 /* ===== EKLENEN ÖZELLİKLER ===== */
 (function(){
 'use strict';
-function $(s){return document.querySelector(s)}
+function $(s){return bdcQ(s)}
 var PHONE='905302646585',SHOW='0530 264 65 85';
 function wa(t){window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(t),'_blank','noopener')}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -223,7 +236,7 @@ $('#ckreset').addEventListener('click',function(){ckBoxes().forEach(function(x){
 
 /* ---- Teklif sihirbazı ---- */
 var W={step:0,type:'',size:300,unk:false,when:'',name:'',tel:''};
-var wb=document.querySelector('.wbody'),wn=$('#wn'),wnext=$('#wnext'),wback=$('#wback'),wp=$('#wprog');
+var wb=$('.wbody'),wn=$('#wn'),wnext=$('#wnext'),wback=$('#wback'),wp=$('#wprog');
 var TYPES=['Villa','Apartman','Site projesi','Henüz bilmiyorum'],WHEN=['Hemen','1-3 ay içinde','3-6 ay içinde','Sadece bilgi alıyorum'];
 function chips(list,key){return'<div class="chips2">'+list.map(function(v){return'<button type="button" class="chip'+(W[key]===v?' on':'')+'" data-k="'+key+'" data-v="'+v+'">'+v+'</button>'}).join('')+'</div>'}
 function wCheck(){wnext.disabled=!(W.step===0?W.type:W.step===2?W.when:W.step===3?W.name.trim().length>1:true)}
